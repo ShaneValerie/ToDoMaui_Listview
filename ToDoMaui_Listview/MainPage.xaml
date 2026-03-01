@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoMaui_Listview.MainPage"
+             Title=""
+             BackgroundColor="#0F0F1A">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20,50,20,20" RowSpacing="0">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="2" Margin="0,0,0,28">
+            <Label Text="MY TASKS"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   CharacterSpacing="6"
+                   TextColor="#6C63FF"/>
+            <Label Text="Today's Focus"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#F0EEFF"/>
+            <BoxView HeightRequest="2" WidthRequest="40"
+                     Color="#6C63FF" HorizontalOptions="Start"
+                     Margin="0,6,0,0"/>
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Margin="0,0,0,24"
+                StrokeThickness="1"
+                BackgroundColor="#1A1A2E">
+            <Border.Stroke>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#6C63FF" Offset="0"/>
+                    <GradientStop Color="#2D2B55" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Stroke>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Padding="20" Spacing="14">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="TASK TITLE"
+                           FontSize="9"
+                           FontAttributes="Bold"
+                           CharacterSpacing="3"
+                           TextColor="#6C63FF"/>
+                    <Border StrokeThickness="1" BackgroundColor="#12122A">
+                        <Border.Stroke>
+                            <SolidColorBrush Color="#2D2B55"/>
+                        </Border.Stroke>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+                        <Entry x:Name="titleEntry"
+                               Placeholder="What needs to be done?"
+                               PlaceholderColor="#3D3B6A"
+                               TextColor="#F0EEFF"
+                               BackgroundColor="Transparent"
+                               Keyboard="Text"
+                               ReturnType="Next"
+                               MaxLength="50"
+                               Margin="4,0"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="DETAILS"
+                           FontSize="9"
+                           FontAttributes="Bold"
+                           CharacterSpacing="3"
+                           TextColor="#6C63FF"/>
+                    <Border StrokeThickness="1" BackgroundColor="#12122A">
+                        <Border.Stroke>
+                            <SolidColorBrush Color="#2D2B55"/>
+                        </Border.Stroke>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+                        <Editor x:Name="detailsEditor"
+                                Placeholder="Add notes or details..."
+                                PlaceholderColor="#3D3B6A"
+                                TextColor="#C4C0FF"
+                                BackgroundColor="Transparent"
+                                MaxLength="240"
+                                Keyboard="Text"
+                                HeightRequest="80"
+                                Margin="4,0"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,52" ColumnSpacing="10" Margin="0,4,0,0">
+
+                    <Border x:Name="addBtnBorder" Grid.Column="0"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#6C63FF" Offset="0"/>
+                                <GradientStop Color="#9B59B6" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Button x:Name="addBtn"
+                                Text="＋  ADD TASK"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CharacterSpacing="1"
+                                IsVisible="True"
+                                Clicked="AddToDoItem"/>
+                    </Border>
+
+                    <Border x:Name="editBtnBorder" Grid.Column="0"
+                            StrokeThickness="0"
+                            IsVisible="False">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#11998E" Offset="0"/>
+                                <GradientStop Color="#38EF7D" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Button x:Name="editBtn"
+                                Text="✔  SAVE CHANGES"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CharacterSpacing="1"
+                                IsVisible="True"
+                                Clicked="EditToDoItem"/>
+                    </Border>
+
+                    <Border x:Name="cancelBtnBorder" Grid.Column="1"
+                            StrokeThickness="1"
+                            BackgroundColor="#1A1A2E"
+                            IsVisible="False">
+                        <Border.Stroke>
+                            <SolidColorBrush Color="#FF4D6D"/>
+                        </Border.Stroke>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Button x:Name="cancelBtn"
+                                Text="✕"
+                                TextColor="#FF4D6D"
+                                BackgroundColor="Transparent"
+                                FontSize="16"
+                                IsVisible="True"
+                                Clicked="CancelEdit"/>
+                    </Border>
+
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <ListView x:Name="todoLV"
+                  Grid.Row="2"
+                  HorizontalOptions="Fill"
+                  VerticalOptions="FillAndExpand"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="None"
+                  BackgroundColor="Transparent"
+                  ItemSelected="TodoLV_OnItemSelected"
+                  ItemTapped="todoLV_ItemTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Margin="0,0,0,12">
+                            <Border StrokeThickness="1"
+                                    BackgroundColor="#1A1A2E">
+                                <Border.Stroke>
+                                    <SolidColorBrush Color="#2D2B55"/>
+                                </Border.Stroke>
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="16"/>
+                                </Border.StrokeShape>
+
+                                <Grid ColumnDefinitions="5,*,44">
+
+                                    <Border Grid.Column="0"
+                                            StrokeThickness="0"
+                                            Margin="0,12,0,12">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#6C63FF" Offset="0"/>
+                                                <GradientStop Color="#9B59B6" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="3"/>
+                                        </Border.StrokeShape>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="4"
+                                                         Padding="14,14,8,14"
+                                                         VerticalOptions="Center">
+                                        <Label LineBreakMode="TailTruncation"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="#F0EEFF"
+                                               Text="{Binding title}"/>
+                                        <Label LineBreakMode="WordWrap"
+                                               FontSize="12"
+                                               TextColor="#7B77AA"
+                                               Text="{Binding detail}"/>
+                                    </VerticalStackLayout>
+
+                                    <Button Grid.Column="2"
+                                            Text="✕"
+                                            BackgroundColor="Transparent"
+                                            TextColor="#FF4D6D"
+                                            FontSize="14"
+                                            FontAttributes="Bold"
+                                            ClassId="{Binding id}"
+                                            VerticalOptions="Center"
+                                            HorizontalOptions="Center"
+                                            Clicked="DeleteToDoItem"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </Grid>
+</ContentPage>
